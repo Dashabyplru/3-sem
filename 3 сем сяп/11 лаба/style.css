@@ -1,0 +1,281 @@
+:root {
+    --bg: #1a1a1a;
+    --card: #2a2a2a;
+    --accent: #ffd600;
+    --accent2: #ffea00;
+    --text: #f5f5f5;
+    --muted: #b0b0b0;
+    --border: #3a3a3a;
+    --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "YS Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 20px 32px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+section {
+    padding: 20px 32px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+}
+
+section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+/* ---------- Форма ---------- */
+
+#createForm .field {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#createForm label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+#createForm input,
+#createForm select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+#createForm input:focus,
+#createForm select:focus { border-color: var(--accent); }
+
+#createForm button {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#createForm button:hover { background: var(--accent2); }
+
+.form-message {
+    margin: 10px 0 0;
+    font-size: 13px;
+    min-height: 18px;
+    color: var(--danger);
+}
+
+.form-message.ok { color: var(--accent); }
+
+/* ---------- Панель сортировки/избранного ---------- */
+
+.search-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-panel select,
+.search-panel button {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.search-panel button.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+}
+
+/* ---------- Плейлисты ---------- */
+
+.playlist-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.playlist-row.active { border-color: var(--accent); }
+
+.playlist-row .pl-title {
+    font-weight: 600;
+    flex: 1;
+    min-width: 120px;
+}
+
+.playlist-row .pl-title .badge {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+.playlist-row button {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.playlist-row button:hover { color: var(--text); border-color: var(--accent); }
+
+.playlist-row button.activate.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+}
+
+/* ---------- Каталог ---------- */
+
+.track-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+}
+
+.track-card .cover {
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.track-card .cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.track-card h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+.track-card p { margin: 0; font-size: 13px; color: var(--muted); }
+.track-card .track-info { flex: 1; min-width: 0; }
+
+.track-card .actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.track-card button {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 16px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.track-card button.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.track-card button.ghost.active {
+    background: var(--accent);
+    color: #000;
+}
+
+.empty {
+    color: var(--muted);
+    font-style: italic;
+    padding: 24px 0;
+    text-align: center;
+}
+
+#catalogCount { color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+/* ---------- Проигрыватель ---------- */
+
+#player-section .player-bar {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+}
+
+#player-section .now-playing { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+#player-section .player-meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+
+#player-section .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#player-section .controls button {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 16px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#player-section .controls button:hover { background: var(--accent2); }
+
+#player-section .progress { color: var(--text); font-size: 13px; min-width: 90px; text-align: center; }
+
+#player-section .volume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#player-section .volume input { flex: 1; }

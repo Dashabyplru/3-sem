@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библик мьюзикс</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Библик мьюзикс</h1>
+    </header>
+
+    <section class="search-panel">
+        <input type="text" id="searchInput" placeholder="Поиск...">
+        <select id="filterGenre"><option value="">Все жанры</option></select>
+    </section>
+
+    <section id="catalog-section">
+        <h2>Каталог</h2>
+        <div id="catalog"></div>
+        <p id="catalogCount"></p>
+    </section>
+
+    <section id="playlist-section">
+        <h2>Мой плейлист</h2>
+        <div id="playlist"></div>
+        <p id="playlistInfo"></p>
+    </section>
+
+    <section id="player-section">
+        <h2>Проигрыватель</h2>
+        <div id="player"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

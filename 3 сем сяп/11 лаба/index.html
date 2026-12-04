@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ЛР11 Формы — Музыкальный сервис</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Библик мьюзикс</h1>
+    </header>
+
+    <section id="form-section">
+        <h2>Создать плейлист</h2>
+        <form id="createForm" novalidate>
+            <div class="field">
+                <label for="playlistName">Название</label>
+                <input type="text" id="playlistName" name="name" minlength="2" maxlength="40" placeholder="От 2 до 40 символов">
+            </div>
+            <div class="field">
+                <label for="playlistDescription">Описание</label>
+                <input type="text" id="playlistDescription" name="description" placeholder="Необязательно">
+            </div>
+            <div class="field">
+                <label for="playlistAccess">Тип доступа</label>
+                <select id="playlistAccess" name="access">
+                    <option value="personal">Личный</option>
+                    <option value="public">Публичный</option>
+                </select>
+            </div>
+            <button type="submit">Создать</button>
+            <p id="formMessage" class="form-message"></p>
+        </form>
+    </section>
+
+    <section id="playlists-section">
+        <h2>Мои плейлисты</h2>
+        <div id="playlists"></div>
+    </section>
+
+    <section class="search-panel">
+        <select id="sortSelect">
+            <option value="none">Без сортировки</option>
+            <option value="title">По названию</option>
+            <option value="duration">По продолжительности</option>
+        </select>
+        <button id="favoritesToggle" type="button">Показать только избранное</button>
+    </section>
+
+    <section id="catalog-section">
+        <h2>Каталог</h2>
+        <div id="catalog"></div>
+        <p id="catalogCount"></p>
+    </section>
+
+    <section id="player-section">
+        <h2>Проигрыватель</h2>
+        <div id="player"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
